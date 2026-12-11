@@ -35,6 +35,12 @@ def clear_output_dir(path: str) -> None:
 
 def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # The gate accepts 1 to 200 characters: refuse to write anything
+    # outside it rather than submit an invalid entry.
+    if not 1 <= len(EXCUSE) <= 200:
+        print(f"entry is {len(EXCUSE)} characters, outside the 1-200 gate",
+              file=sys.stderr)
+        return 1
     clear_output_dir(out_dir)
     entry_path = os.path.join(out_dir, "entry.txt")
     data = EXCUSE.encode("utf-8")
